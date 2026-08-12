@@ -1,0 +1,19 @@
+{
+  "n_transactions_measured": 5000,
+  "inference_only": {
+    "p50_ms": 0.78,
+    "p95_ms": 1.022,
+    "p99_ms": 1.283,
+    "max_ms": 66.173,
+    "throughput_tps": 1212.0
+  },
+  "inference_plus_shap_reason_codes": {
+    "p50_ms": 3.319,
+    "p95_ms": 3.878,
+    "p99_ms": 5.076,
+    "max_ms": 8.439,
+    "throughput_tps": 294.0
+  },
+  "sla_target_ms": 50,
+  "note": "Extracci\u00f3n de features + inferencia + SHAP por transacci\u00f3n individual, un solo core. Producci\u00f3n agrega Kafka/red (~10-15 ms)."
+}

@@ -1,0 +1,10 @@
+numpy
+pandas
+scikit-learn
+xgboost
+shap
+fastapi
+uvicorn
+pyarrow
+# optional: real LLM backend for the investigation agent
+# anthropic

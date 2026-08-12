@@ -1,0 +1,29 @@
+{
+  "n_transactions": 120000,
+  "fraud_rate": 0.015,
+  "oot_roc_auc": 0.9956,
+  "oot_average_precision": 0.961,
+  "business_threshold": 0.75,
+  "detected_fraud_txns": 378,
+  "missed_fraud_txns": 32,
+  "false_positives": 60,
+  "recall_at_threshold": 0.922,
+  "precision_at_threshold": 0.863,
+  "cost_do_nothing_mxn": 747289.67,
+  "cost_with_model_mxn": 40768.42,
+  "savings_mxn": 706521.25,
+  "shap_global_importance": {
+    "seconds_since_last_txn": 2.0537,
+    "amount_to_avg_ratio": 1.4042,
+    "mcc_risk": 1.282,
+    "geo_distance_from_last_km": 1.2619,
+    "geo_velocity_kmh": 1.2263,
+    "is_card_present": 1.1564,
+    "amount": 1.08,
+    "is_night": 0.9391,
+    "txn_count_1h": 0.4483,
+    "amount_sum_1h": 0.2847,
+    "txn_count_5min": 0.0101
+  },
+  "training_seconds": 16.4
+}

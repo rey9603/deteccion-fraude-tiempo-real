@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 820" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3A4148"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#C8102E"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="820" fill="#FAFBFC"/>
+
+  <!-- Título -->
+  <text x="48" y="52" font-size="26" font-weight="700" fill="#1B2228">Detección de Fraude en Tiempo Real — Arquitectura de Referencia</text>
+  <text x="48" y="78" font-size="14" fill="#5A6570">Camino de decisión end-to-end bajo 50 ms &#8226; Kafka &#8594; Flink &#8594; Scoring ML &#8594; Decisión</text>
+  <line x1="48" y1="94" x2="1192" y2="94" stroke="#C8102E" stroke-width="3"/>
+
+  <!-- ============ FLUJO PRINCIPAL ============ -->
+
+  <!-- Pasarela de pagos -->
+  <g>
+    <rect x="48" y="200" width="160" height="110" rx="8" fill="#FFFFFF" stroke="#3A4148" stroke-width="1.5"/>
+    <rect x="48" y="200" width="160" height="30" rx="8" fill="#1B2228"/>
+    <rect x="48" y="222" width="160" height="8" fill="#1B2228"/>
+    <text x="128" y="220" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">PASARELA DE PAGOS</text>
+    <text x="128" y="256" font-size="12" fill="#3A4148" text-anchor="middle">Eventos de transacción</text>
+    <text x="128" y="273" font-size="12" fill="#3A4148" text-anchor="middle">tarjeta y digital</text>
+    <text x="128" y="296" font-size="11" fill="#8A939C" text-anchor="middle" font-style="italic">Picos de 2,000+ TPS</text>
+  </g>
+
+  <!-- Flecha 1 -->
+  <line x1="208" y1="255" x2="268" y2="255" stroke="#3A4148" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="238" y="243" font-size="10" fill="#5A6570" text-anchor="middle">eventos</text>
+
+  <!-- Kafka -->
+  <g>
+    <rect x="270" y="188" width="180" height="134" rx="8" fill="#FFFFFF" stroke="#3A4148" stroke-width="1.5"/>
+    <rect x="270" y="188" width="180" height="30" rx="8" fill="#1B2228"/>
+    <rect x="270" y="210" width="180" height="8" fill="#1B2228"/>
+    <text x="360" y="208" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">APACHE KAFKA</text>
+    <text x="360" y="243" font-size="12" fill="#3A4148" text-anchor="middle">Búfer durable de eventos</text>
+    <text x="360" y="260" font-size="12" fill="#3A4148" text-anchor="middle">Desacopla la pasarela</text>
+    <text x="360" y="277" font-size="12" fill="#3A4148" text-anchor="middle">del stack de ML</text>
+    <text x="360" y="302" font-size="11" fill="#8A939C" text-anchor="middle" font-style="italic">Absorbe picos de tráfico</text>
+  </g>
+
+  <!-- Flecha 2 -->
+  <line x1="450" y1="255" x2="516" y2="255" stroke="#3A4148" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="483" y="243" font-size="10" fill="#5A6570" text-anchor="middle">stream particionado</text>
+  <text x="483" y="270" font-size="10" fill="#5A6570" text-anchor="middle">por customer_id</text>
+
+  <!-- ============ FRONTERA KUBERNETES ============ -->
+  <rect x="518" y="130" width="674" height="420" rx="12" fill="#F0F4F8" stroke="#7A8894" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="540" y="158" font-size="13" font-weight="700" fill="#4A5560" letter-spacing="1">CLÚSTER KUBERNETES</text>
+  <text x="540" y="175" font-size="11" fill="#7A8894">Escalamiento horizontal &#8226; auto-recuperación &#8226; despliegues sin caída</text>
+
+  <!-- Flink -->
+  <g>
+    <rect x="548" y="200" width="240" height="200" rx="8" fill="#FFFFFF" stroke="#3A4148" stroke-width="1.5"/>
+    <rect x="548" y="200" width="240" height="30" rx="8" fill="#C8102E"/>
+    <rect x="548" y="222" width="240" height="8" fill="#C8102E"/>
+    <text x="668" y="220" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">APACHE FLINK</text>
+    <text x="668" y="250" font-size="12" font-weight="600" fill="#1B2228" text-anchor="middle">Motor de features con estado</text>
+    <rect x="565" y="264" width="98" height="40" rx="4" fill="#F0F4F8" stroke="#8A939C" stroke-width="1"/>
+    <text x="614" y="281" font-size="10.5" fill="#3A4148" text-anchor="middle">JobManager</text>
+    <text x="614" y="296" font-size="9.5" fill="#7A8894" text-anchor="middle">coordinación</text>
+    <rect x="673" y="264" width="98" height="40" rx="4" fill="#F0F4F8" stroke="#8A939C" stroke-width="1"/>
+    <text x="722" y="281" font-size="10.5" fill="#3A4148" text-anchor="middle">TaskManagers</text>
+    <text x="722" y="296" font-size="9.5" fill="#7A8894" text-anchor="middle">&#215;N réplicas</text>
+    <rect x="565" y="312" width="206" height="42" rx="4" fill="#FFF3F4" stroke="#C8102E" stroke-width="1"/>
+    <text x="668" y="329" font-size="10.5" font-weight="600" fill="#C8102E" text-anchor="middle">State Backends en RAM</text>
+    <text x="668" y="345" font-size="9.5" fill="#3A4148" text-anchor="middle">ventanas 5 min / 1 h por cliente &#8226; O(1)</text>
+    <text x="668" y="378" font-size="10.5" fill="#5A6570" text-anchor="middle">Sin ida a BD = sin cuello de botella de E/S</text>
+  </g>
+
+  <!-- Almacén de checkpoints -->
+  <g>
+    <path d="M 590 470 h 156 a 10 10 0 0 1 10 10 v 40 a 10 10 0 0 1 -10 10 h -156 a 10 10 0 0 1 -10 -10 v -40 a 10 10 0 0 1 10 -10 z" fill="#FFFFFF" stroke="#7A8894" stroke-width="1.5"/>
+    <text x="668" y="495" font-size="11" font-weight="600" fill="#3A4148" text-anchor="middle">Almacén de checkpoints</text>
+    <text x="668" y="512" font-size="10" fill="#7A8894" text-anchor="middle">recuperación exactly-once</text>
+  </g>
+  <line x1="668" y1="400" x2="668" y2="468" stroke="#7A8894" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+  <text x="680" y="440" font-size="9.5" fill="#7A8894">snapshots asíncronos</text>
+
+  <!-- Flecha 3 -->
+  <line x1="788" y1="290" x2="868" y2="290" stroke="#C8102E" stroke-width="2" marker-end="url(#arrowRed)"/>
+  <text x="828" y="278" font-size="10" fill="#C8102E" text-anchor="middle">vector de features</text>
+
+  <!-- Servicio de scoring -->
+  <g>
+    <rect x="870" y="200" width="290" height="200" rx="8" fill="#FFFFFF" stroke="#3A4148" stroke-width="1.5"/>
+    <rect x="870" y="200" width="290" height="30" rx="8" fill="#C8102E"/>
+    <rect x="870" y="222" width="290" height="8" fill="#C8102E"/>
+    <text x="1015" y="220" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">SERVICIO DE SCORING</text>
+    <text x="1015" y="250" font-size="12" font-weight="600" fill="#1B2228" text-anchor="middle">XGBoost + reason codes SHAP</text>
+    <rect x="888" y="264" width="254" height="34" rx="4" fill="#F0F4F8" stroke="#8A939C" stroke-width="1"/>
+    <text x="1015" y="286" font-size="10.5" fill="#3A4148" text-anchor="middle">Inferencia p99 = 0.89 ms &#8226; +SHAP p99 = 2.7 ms</text>
+    <rect x="888" y="306" width="254" height="48" rx="4" fill="#FFF3F4" stroke="#C8102E" stroke-width="1"/>
+    <text x="1015" y="325" font-size="10.5" font-weight="600" fill="#C8102E" text-anchor="middle">Explicabilidad regulatoria</text>
+    <text x="1015" y="342" font-size="9.5" fill="#3A4148" text-anchor="middle">top-3 contribuidores SHAP por decisión</text>
+    <text x="1015" y="378" font-size="10.5" fill="#5A6570" text-anchor="middle">Campeón / retador &#8226; shadow scoring</text>
+  </g>
+
+  <!-- Flecha 4: decisión -->
+  <line x1="1015" y1="400" x2="1015" y2="470" stroke="#C8102E" stroke-width="2.5" marker-end="url(#arrowRed)"/>
+
+  <!-- Caja de decisión -->
+  <g>
+    <rect x="880" y="472" width="270" height="56" rx="8" fill="#1B2228"/>
+    <text x="1015" y="496" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">APROBAR  &#8226;  REVISAR  &#8226;  BLOQUEAR</text>
+    <text x="1015" y="515" font-size="10.5" fill="#B8C0C8" text-anchor="middle">REVISAR &#8594; autenticación reforzada (3DS / biometría)</text>
+  </g>
+
+  <!-- ============ FILA FRAUD OPS ============ -->
+  <line x1="1015" y1="528" x2="1015" y2="580" stroke="#3A4148" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="1030" y="560" font-size="9.5" fill="#7A8894">alertas</text>
+
+  <g>
+    <rect x="620" y="582" width="530" height="130" rx="8" fill="#FFFFFF" stroke="#7A8894" stroke-width="1.5"/>
+    <text x="640" y="610" font-size="12.5" font-weight="700" fill="#1B2228">OPERACIÓN DE FRAUDE Y GESTIÓN DE CASOS</text>
+    <rect x="640" y="624" width="230" height="70" rx="5" fill="#F0F4F8" stroke="#8A939C" stroke-width="1"/>
+    <text x="755" y="646" font-size="10.5" font-weight="600" fill="#3A4148" text-anchor="middle">Consola del analista</text>
+    <text x="755" y="663" font-size="9.5" fill="#5A6570" text-anchor="middle">triaje &#8226; dictamen</text>
+    <text x="755" y="679" font-size="9.5" fill="#5A6570" text-anchor="middle">humano en el circuito</text>
+    <rect x="886" y="624" width="244" height="70" rx="5" fill="#FFF3F4" stroke="#C8102E" stroke-width="1"/>
+    <text x="1008" y="644" font-size="10.5" font-weight="600" fill="#C8102E" text-anchor="middle">Agente GenAI de investigación</text>
+    <text x="1008" y="661" font-size="9.5" fill="#3A4148" text-anchor="middle">RAG sobre políticas + tool calling</text>
+    <text x="1008" y="677" font-size="9.5" fill="#3A4148" text-anchor="middle">redacta resúmenes de caso</text>
+  </g>
+
+  <!-- Ciclo de retroalimentación -->
+  <path d="M 620 660 C 380 660 300 560 300 340" stroke="#7A8894" stroke-width="1.5" fill="none" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+  <text x="322" y="600" font-size="10" fill="#7A8894">etiquetas de fraude confirmado</text>
+  <text x="322" y="615" font-size="10" fill="#7A8894">&#8594; reentrenamiento programado</text>
+
+  <!-- ============ FRANJA DE PRESUPUESTO DE LATENCIA ============ -->
+  <rect x="48" y="736" width="1144" height="60" rx="8" fill="#1B2228"/>
+  <text x="72" y="761" font-size="12" font-weight="700" fill="#FFFFFF">PRESUPUESTO DE LATENCIA (SLA 50 ms)</text>
+  <text x="72" y="781" font-size="11" fill="#B8C0C8">Kafka ~5 ms</text>
+  <text x="185" y="781" font-size="11" fill="#B8C0C8">&#8226;  estado Flink ~5 ms</text>
+  <text x="352" y="781" font-size="11" fill="#B8C0C8">&#8226;  red ~5 ms</text>
+  <text x="465" y="781" font-size="11" fill="#FFFFFF" font-weight="600">&#8226;  inferencia + SHAP: 2.7 ms p99 (medido)</text>
+  <text x="790" y="781" font-size="11" fill="#B8C0C8">&#8226;  decisión ~5 ms</text>
+  <text x="935" y="781" font-size="11" fill="#4CC38A" font-weight="600">&#8226;  holgura &#8776; 27 ms</text>
+
+  <!-- Nota bajo pasarela -->
+  <text x="128" y="345" font-size="9.5" fill="#8A939C" text-anchor="middle" font-style="italic">la disponibilidad nunca depende</text>
+  <text x="128" y="359" font-size="9.5" fill="#8A939C" text-anchor="middle" font-style="italic">del stack de ML</text>
+</svg>
