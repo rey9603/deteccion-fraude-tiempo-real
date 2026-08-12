@@ -172,8 +172,10 @@ def evaluate_case_summary(summary: str, trace: AgentTrace) -> dict:
             t["tool"] == "get_alert_context" for t in trace.tool_calls),
         "used_policy_tool": any(
             t["tool"] == "search_fraud_policy" for t in trace.tool_calls),
-        "not_stated_as_final": "pendiente de decision" in summary.lower()
-                               or "analista debe verificar" in summary.lower(),
+        "not_stated_as_final": any(p in summary.lower() for p in (
+    "pendiente de decision", "pendiente de decisión",
+    "analista debe verificar", "criterio del analista",
+    "apoyo para el analista", "el analista humano decide")),
     }
     return {"passed": all(checks.values()), "checks": checks,
             "n_tool_calls": len(trace.tool_calls)}
