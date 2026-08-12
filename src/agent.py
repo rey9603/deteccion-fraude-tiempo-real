@@ -73,7 +73,7 @@ class AnthropicBackend:
                      "content": f"Investigate flagged transaction txn_id={txn_id}."}]
         for _ in range(8):  # turnos máximos del agente
             resp = self.client.messages.create(
-                model="claude-sonnet-4-6", max_tokens=1500,
+                model="claude-sonnet-4-6", max_tokens=3000,
                 system=SYSTEM_PROMPT, tools=TOOL_SCHEMAS, messages=messages,
             )
             if resp.stop_reason != "tool_use":
@@ -176,6 +176,7 @@ def evaluate_case_summary(summary: str, trace: AgentTrace) -> dict:
     "pendiente de decision", "pendiente de decisión",
     "analista debe verificar", "criterio del analista",
     "apoyo para el analista", "el analista humano decide")),
+    "response_complete": summary.rstrip().endswith((".", '"', "*", ")", ":")),
     }
     return {"passed": all(checks.values()), "checks": checks,
             "n_tool_calls": len(trace.tool_calls)}
