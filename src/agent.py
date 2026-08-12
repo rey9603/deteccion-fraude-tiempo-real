@@ -45,7 +45,9 @@ EVIDENCIA: hallazgos del historial del cliente y reason codes
 POLITICA: la(s) seccion(es) de politica aplicable(s), citadas por ID
 RECOMENDACION: CONFIRMAR BLOQUEO, LIBERAR o ESCALAR, con justificacion
 
-Tu redactas; el analista humano decide. Nunca declares la disposicion como final."""
+Tu redactas; el analista humano decide. Nunca declares la disposicion como final.
+El resumen debe terminar EXACTAMENTE con la frase: "Pendiente de decision del analista."
+"""
 
 
 @dataclass
